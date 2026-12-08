@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firmas Digitales RSA</title>
+</head>
+<body>
+    <h2>Sistema de Firma y Verificación RSA</h2>
+    <h3>1. Firmar Documento</h3>
+    <form action="/firmar" method="POST" enctype="multipart/form-data">
+        <label>Documento a firmar:</label>
+        <input type="file" name="documento" required>
+        <br><br>
+        <button type="submit">Generar Firma</button>
+    </form>
+    <hr>
+    <h3>2. Verificar Documento</h3>
+    <form action="/verificar" method="POST" enctype="multipart/form-data">
+        <label>Documento original:</label>
+        <input type="file" name="documento" required>
+        <br><br>
+        <label>Archivo de firma (.bin):</label>
+        <input type="file" name="firma" accept=".bin" required>
+        <br><br>
+        <button type="submit">Verificar Integridad</button>
+    </form>
+        {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+</body>
+</html>
