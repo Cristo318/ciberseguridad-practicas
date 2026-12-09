@@ -32,5 +32,34 @@ Se instala e inicia el servidor virtualizado **Ubuntu Server 26.04.1 LTS (`criss
 ### 3.3 Configuración de red estática mediante Netplan
 Se revisa el archivo de configuración de red `/etc/netplan/00-installer-config.yaml` para confirmar la asignación estática de la dirección IP pública `187.141.79.58/28`, la puerta de enlace `187.141.79.49` y el servidor DNS `8.8.8.8`.
 
-```bash
-sudo cat /etc/netplan/00-installer-config.yaml
+    sudo cat /etc/netplan/00-installer-config.yaml
+    sudo netplan apply
+
+![Imagen 3. Configuración de red con Netplan](evidencias/03_netplan.png)
+*Imagen 3. Archivo `00-installer-config.yaml` con el direccionamiento IPv4 estático y puerta de enlace configurados.*
+
+---
+
+### 3.4 Instalación de Certbot y emisión del certificado SSL/TLS
+Se instala **Certbot** junto con su complemento para Apache y se solicita el certificado digital de **Let's Encrypt** para el dominio `ciberseguridadclf.duckdns.org`, habilitando automáticamente la redirección segura hacia HTTPS.
+
+    sudo apt update
+    sudo apt install certbot python3-certbot-apache -y
+    sudo certbot --apache -d ciberseguridadclf.duckdns.org
+
+![Imagen 4. Instalación de Certbot](evidencias/04_instalar_certbot.png)
+*Imagen 4. Instalación del cliente Certbot y el módulo `python3-certbot-apache` en Ubuntu Server.*
+
+![Imagen 5. Emisión del certificado SSL con Certbot](evidencias/05_certbot_apache.png)
+*Imagen 5. Configuración exitosa del certificado digital emitido por Let's Encrypt para `ciberseguridadclf.duckdns.org`.*
+
+---
+
+### 3.5 Validación del certificado y acceso seguro por HTTPS
+Finalmente, se accede desde el navegador web a `https://ciberseguridadclf.duckdns.org`, verificando la validez del certificado digital (entidad emisora Let's Encrypt, vigencia y huella digital SHA-256) y la carga correcta del sitio web alojado en Ubuntu Server.
+
+![Imagen 6. Visor de seguridad del certificado](evidencias/06_visor_certificado.png)
+*Imagen 6. Detalles del certificado digital verificando la emisión por Let's Encrypt y la cadena de confianza.*
+
+![Imagen 7. Sitio web publicado por HTTPS](evidencias/07_sitio_https.png)
+*Imagen 7. Carga exitosa del sitio web en el navegador a través de `https://ciberseguridadclf.duckdns.org`.*
